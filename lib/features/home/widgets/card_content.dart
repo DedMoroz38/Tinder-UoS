@@ -27,6 +27,8 @@ class _CardContentState extends State<CardContent> {
     setState(() {
       if (_currentIndex < _imageUrls.length - 1) {
         _currentIndex++;
+      } else {
+        _currentIndex = 0;
       }
     });
   }
@@ -35,6 +37,8 @@ class _CardContentState extends State<CardContent> {
     setState(() {
       if (_currentIndex > 0) {
         _currentIndex--;
+      } else {
+        _currentIndex = _imageUrls.length - 1;
       }
     });
   }
