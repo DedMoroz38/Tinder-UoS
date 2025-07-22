@@ -1,9 +1,10 @@
+import 'package:dating_front/features/home/data/card_model.dart';
 import 'package:flutter/material.dart';
 
 class CardContent extends StatefulWidget {
-  final String text;
+  final CardModel card;
 
-  const CardContent({super.key, required this.text});
+  const CardContent({super.key, required this.card});
 
   @override
   State<CardContent> createState() => _CardContentState();
@@ -11,21 +12,10 @@ class CardContent extends StatefulWidget {
 
 class _CardContentState extends State<CardContent> {
   int _currentIndex = 0;
-  late final List<String> _imageUrls;
-
-  @override
-  void initState() {
-    super.initState();
-    _imageUrls = List.generate(
-      5,
-      (index) =>
-          'https://picsum.photos/seed/${widget.text.hashCode + index}/600/800',
-    );
-  }
 
   void _nextImage() {
     setState(() {
-      if (_currentIndex < _imageUrls.length - 1) {
+      if (_currentIndex < widget.card.images.length - 1) {
         _currentIndex++;
       } else {
         _currentIndex = 0;
@@ -38,7 +28,7 @@ class _CardContentState extends State<CardContent> {
       if (_currentIndex > 0) {
         _currentIndex--;
       } else {
-        _currentIndex = _imageUrls.length - 1;
+        _currentIndex = widget.card.images.length - 1;
       }
     });
   }
@@ -51,7 +41,7 @@ class _CardContentState extends State<CardContent> {
         children: [
           Positioned.fill(
             child: Image.network(
-              _imageUrls[_currentIndex],
+              'http://127.0.0.1:3000/${widget.card.images[_currentIndex]}',
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) =>
                   const Center(child: Icon(Icons.error)),
@@ -74,7 +64,7 @@ class _CardContentState extends State<CardContent> {
                 ),
               ),
               child: Text(
-                widget.text,
+                widget.card.username,
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -88,7 +78,7 @@ class _CardContentState extends State<CardContent> {
             left: 8.0,
             right: 8.0,
             child: Row(
-              children: List.generate(5, (index) {
+              children: List.generate(widget.card.images.length, (index) {
                 return Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
