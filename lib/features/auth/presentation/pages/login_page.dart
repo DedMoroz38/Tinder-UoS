@@ -1,4 +1,6 @@
-import 'package:dating_front/features/auth/auth_service.dart';
+import 'package:dating_front/features/auth/domain/repositories/auth_repository.dart';
+import 'package:dating_front/features/auth/domain/usecases/login_user.dart';
+import 'package:dating_front/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,8 +15,14 @@ class _LoginPageState extends State<LoginPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  final _authService = AuthService();
+  late final LoginUser _loginUser;
   bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loginUser = LoginUser(sl<AuthRepository>());
+  }
 
   @override
   void dispose() {
@@ -29,23 +37,24 @@ class _LoginPageState extends State<LoginPage> {
         _isLoading = true;
       });
 
-      final success = await _authService.login(
-        _emailController.text,
-        _passwordController.text,
-      );
-
-      setState(() {
-        _isLoading = false;
-      });
-
-      if (!mounted) return;
-
-      if (success) {
+      try {
+        await _loginUser(
+          _emailController.text,
+          _passwordController.text,
+        );
+        if (!mounted) return;
         context.go('/');
-      } else {
+      } catch (e) {
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Login Failed')),
         );
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
       }
     }
   }
@@ -93,6 +102,11 @@ class _LoginPageState extends State<LoginPage> {
                         valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                       )
                     : const Text('Login'),
+              ),
+              const SizedBox(height: 24),
+              TextButton(
+                onPressed: () => context.go('/register'),
+                child: const Text('Don\'t have an account? Register now'),
               ),
             ],
           ),

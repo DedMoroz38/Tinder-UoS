@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class DioClient {
   final Dio _dio;
@@ -34,4 +35,8 @@ class DioClient {
   }
 
   Dio get dio => _dio;
-} 
+}
+
+final dioClientProvider = Provider<DioClient>((ref) {
+  return DioClient();
+}); 

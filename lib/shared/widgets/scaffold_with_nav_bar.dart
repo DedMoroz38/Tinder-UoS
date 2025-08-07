@@ -11,17 +11,23 @@ class ScaffoldWithNavBar extends StatefulWidget {
 }
 
 class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
-  int _currentIndex = 0;
-
   void _onTap(int index) {
-    setState(() {
-      _currentIndex = index;
-    });
-    if (index == 0) {
-      context.go('/');
-    } else if (index == 1) {
-      context.go('/profile');
+    switch (index) {
+      case 0:
+        context.go('/');
+        break;
+      case 1:
+        context.go('/profile');
+        break;
     }
+  }
+
+  static int _calculateSelectedIndex(BuildContext context) {
+    final String location = GoRouterState.of(context).matchedLocation;
+    if (location.startsWith('/profile')) {
+      return 1;
+    }
+    return 0;
   }
 
   @override
@@ -39,7 +45,7 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
             label: 'Profile',
           ),
         ],
-        currentIndex: _currentIndex,
+        currentIndex: _calculateSelectedIndex(context),
         onTap: _onTap,
       ),
     );
