@@ -1,0 +1,2 @@
+UI
+1. Add progress bar on registration
