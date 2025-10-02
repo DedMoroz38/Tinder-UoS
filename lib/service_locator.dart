@@ -5,6 +5,10 @@ import 'package:dating_front/features/auth/domain/repositories/auth_repository.d
 import 'package:dating_front/features/auth/domain/usecases/login_user.dart';
 import 'package:dating_front/features/auth/domain/usecases/register_user.dart';
 import 'package:dating_front/features/home/data/card_service.dart';
+import 'package:dating_front/features/profile/data/datasources/ProfileRemoteDataSource.dart';
+import 'package:dating_front/features/profile/data/repositories_impl/profile_repository_impl.dart';
+import 'package:dating_front/features/profile/domain/repositories/profile_repository.dart';
+import 'package:dating_front/features/profile/domain/usecases/get_profile.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:dating_front/features/auth/domain/usecases/get_courses.dart';
@@ -18,16 +22,21 @@ void init() {
   sl.registerLazySingleton(() => LoginUser(sl()));
   sl.registerLazySingleton(() => RegisterUser(sl()));
   sl.registerLazySingleton(() => GetCourses(sl()));
+  sl.registerLazySingleton(() => GetProfile(sl()));
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(sl(), sl()));
   sl.registerLazySingleton<CourseRepository>(
       () => CourseRepositoryImpl(remoteDataSource: sl()));
+  sl.registerLazySingleton<ProfileRepository>(
+      () => ProfileRepositoryImpl(sl()));
   
   // Data sources
   sl.registerLazySingleton<AuthRemoteDataSource>(
       () => AuthRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+      () => ProfileRemoteDataSourceImpl(sl()));
 
   // Services
   sl.registerLazySingleton(() => CardService(sl()));

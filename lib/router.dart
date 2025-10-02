@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/presentation/pages/login_page.dart';
 import 'features/home/home_page.dart';
-import 'features/profile/profile_page.dart';
+import 'features/profile/presentation/profile_page.dart';
 import 'service_locator.dart';
 import 'shared/widgets/scaffold_with_nav_bar.dart';
 
