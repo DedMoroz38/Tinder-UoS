@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import '../../../../core/network/dio_client.dart';
 import '../models/user_model.dart';
 import '../models/course_model.dart';
@@ -27,6 +26,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> register(Map<String, dynamic> data) async {
+    // data["courseId"] = 1;
     await dioClient.dio.post('/auth/register', data: data);
   }
 

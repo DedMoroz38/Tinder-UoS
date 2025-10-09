@@ -19,17 +19,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
     redirect: (BuildContext context, GoRouterState state) async {
-      final isAuthenticated = await authRepository.isAuthenticated();
-      final onAuthRoutes =
-          state.matchedLocation == '/login' || state.matchedLocation == '/register';
+      return '/login';
+      // final isAuthenticated = await authRepository.isAuthenticated();
+      // final onAuthRoutes =
+      //     state.matchedLocation == '/login' || state.matchedLocation == '/register';
 
-      if (!isAuthenticated && !onAuthRoutes) {
-        return '/login';
-      }
-      if (isAuthenticated && onAuthRoutes) {
-        return '/';
-      }
-      return null;
+      // if (!isAuthenticated && !onAuthRoutes) {
+      //   return '/login';
+      // }
+      // if (isAuthenticated && onAuthRoutes) {
+      //   return '/';
+      // }
+      // return null;
     },
     routes: [
       GoRoute(
