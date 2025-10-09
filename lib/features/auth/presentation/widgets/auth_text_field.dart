@@ -6,6 +6,7 @@ class AuthTextField extends StatelessWidget {
   final IconData icon;
   final String validator;
   final bool obscureText;
+  final bool isEmail;
 
   const AuthTextField({
     super.key,
@@ -14,13 +15,17 @@ class AuthTextField extends StatelessWidget {
     required this.text,
     required this.validator,
     required this.obscureText,
+    required this.isEmail,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
+      cursorColor: Colors.black,
+      style: const TextStyle(color: Colors.black),
       decoration: InputDecoration(
+        errorStyle: TextStyle(color: Colors.white),
         hintText: text,
         filled: true,
         fillColor: Colors.white,
@@ -36,11 +41,22 @@ class AuthTextField extends StatelessWidget {
       ),
       obscureText: obscureText,
       validator: (value) {
-        if (value == null || value.isEmpty) {
-          return validator;
+        if (isEmail) {
+          if (value == null || value.isEmpty) {
+            return validator;
+          }
+          if (!value.endsWith('@soton.ac.uk')) {
+                return 'Email must end with @soton.ac.uk';
+              }
+        } else {
+          if (value == null || value.isEmpty) {
+            return validator;
+          }
         }
+
         return null;
       },
+      autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }
 }

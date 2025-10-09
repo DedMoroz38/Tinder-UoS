@@ -5,9 +5,6 @@ class CourseModel {
   CourseModel({required this.id, required this.name});
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
-    return CourseModel(
-      id: json['id'],
-      name: json['name'],
-    );
+    return CourseModel(id: json['id'], name: json['name']);
   }
-} 
+}

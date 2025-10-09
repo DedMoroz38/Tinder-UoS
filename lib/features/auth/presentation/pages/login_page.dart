@@ -1,6 +1,6 @@
 import 'package:dating_front/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dating_front/features/auth/domain/usecases/login_user.dart';
-import 'package:dating_front/features/auth/presentation/widgets/buttons/auth_text_field.dart';
+import 'package:dating_front/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:dating_front/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -79,69 +79,66 @@ class _LoginPageState extends State<LoginPage> {
         //   elevation: 0,
         // ),
         body: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(70.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                "tinder",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 30),
-              Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // TextFormField(
-                    //   controller: _emailController,
-                    //   decoration: const InputDecoration(labelText: 'Email'),
-                    //   validator: (value) {
-                    //     if (value == null || value.isEmpty) {
-                    //       return 'Please enter your email';
-                    //     }
-                    //     return null;
-                    //   },
-                    // ),
-                    AuthTextField(
-                      controller: _emailController,
-                      icon: Icons.email_outlined,
-                      text: 'Email',
-                      validator: 'Please enter your email',
-                      obscureText: false,
-                    ),
-                    const SizedBox(height: 16),
-                    AuthTextField(
-                      controller: _passwordController,
-                      icon: Icons.lock_outline,
-                      text: 'Password',
-                      validator: 'Please enter your password',
-                      obscureText: true,
-                    ),
-                    
+              Image.asset("assets/images/tinder_logo.png", width: 200),
 
-                    const SizedBox(height: 24),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(backgroundColor: Colors.white, ),
-                      onPressed: _isLoading ? null : _login,
-                      child: _isLoading
-                          ? const CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.white,
+              SizedBox(height: 30),
+              Expanded(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AuthTextField(
+                        controller: _emailController,
+                        icon: Icons.email_outlined,
+                        text: 'Email',
+                        validator: 'Please enter your email',
+                        obscureText: false,
+                        isEmail: true,
+                      ),
+                      const SizedBox(height: 16),
+                      AuthTextField(
+                        controller: _passwordController,
+                        icon: Icons.lock_outline,
+                        text: 'Password',
+                        validator: 'Please enter your password',
+                        obscureText: true,
+                        isEmail: false,
+                      ),
+
+                      const SizedBox(height: 24),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                        ),
+                        onPressed: _isLoading ? null : _login,
+                        child: _isLoading
+                            ? const CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
+                              )
+                            : const Text(
+                                'Login',
+                                style: TextStyle(
+                                  color: Color.fromARGB(255, 118, 117, 117),
+                                ),
                               ),
-                            )
-                          : const Text('Login', style: TextStyle(color: Color.fromARGB(255, 118, 117, 117)),),
-                    ),
-                    const SizedBox(height: 24),
-                    TextButton(
-                      onPressed: () => context.go('/register'),
-                      child: const Text('Don\'t have an account? Register now', style: TextStyle(color: Colors.white, ),),
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 24),
+                      TextButton(
+                        onPressed: () => context.go('/register'),
+                        child: const Text(
+                          'Don\'t have an account?\n          Register now',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

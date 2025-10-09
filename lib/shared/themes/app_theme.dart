@@ -4,5 +4,8 @@ class AppTheme {
   static final light = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: Colors.black
+    )
   );
 }
